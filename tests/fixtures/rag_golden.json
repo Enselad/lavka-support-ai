@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "description": "Эталонные вопросы для оценки поиска и ответов Lavka Support AI по текущей базе знаний. Ответы проверяются по смыслу. expected_sources содержит опорные разделы для поиска и ссылки для ответа. Пустой expected_sources означает, что точный запрошенный факт в базе отсутствует, хотя найденный контекст может подсказать следующий шаг.",
+  "cases": [
+    {
+      "id": "order-01",
+      "question": "Я впервые в Лавке. С чего начать, чтобы оформить заказ?",
+      "expected_behavior": "answer",
+      "expected_answer": "Укажите адрес на сайте или в приложении и войдите в аккаунт. Добавьте товары в корзину, проверьте состав, сумму и контактные данные, затем выберите доступный способ оплаты и получения.",
+      "expected_sources": [
+        {
+          "document": "data/docs/ordering.md",
+          "section": "Как оформить заказ",
+          "url": "https://inclusion.yandex.ru/tutorials/lavka"
+        },
+        {
+          "document": "data/docs/ordering.md",
+          "section": "Как оформить заказ",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "order-02",
+      "question": "Закрыл экран доставки. Где теперь смотреть, собрали ли заказ?",
+      "expected_behavior": "answer",
+      "expected_answer": "Откройте нужный заказ в истории приложения. Там можно посмотреть его текущий статус и расчётное время, пока заказ собирают или доставляют.",
+      "expected_sources": [
+        {
+          "document": "data/docs/ordering.md",
+          "section": "Где посмотреть статус заказа",
+          "url": "https://inclusion.yandex.ru/tutorials/lavka"
+        }
+      ]
+    },
+    {
+      "id": "delivery-01",
+      "question": "Лавка есть в моём городе. Как понять, привезут ли на мою улицу?",
+      "expected_behavior": "answer",
+      "expected_answer": "Введите полный адрес на сайте или в приложении Лавки. Доступность проверяется по конкретному адресу, который может оказаться за пределами зоны доставки.",
+      "expected_sources": [
+        {
+          "document": "data/docs/delivery.md",
+          "section": "Доставляет ли Лавка по моему адресу",
+          "url": "https://lavka.yandex.ru/about"
+        }
+      ]
+    },
+    {
+      "id": "delivery-02",
+      "question": "Можно попросить, чтобы курьер просто оставил пакет у двери?",
+      "expected_behavior": "answer",
+      "expected_answer": "Да, если опция доступна для заказа, выберите её при оформлении. Личного вручения тогда не требуется, о доставке сообщат уведомлением.",
+      "expected_sources": [
+        {
+          "document": "data/docs/delivery.md",
+          "section": "Как получить заказ",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "delivery-03",
+      "question": "Сколько стоит доставка и где видно сервисный сбор?",
+      "expected_behavior": "answer",
+      "expected_answer": "Стоимость доставки смотрите в корзине или при оформлении для выбранного адреса. Сервисный сбор, если он предусмотрен, отображается отдельно при оформлении.",
+      "expected_sources": [
+        {
+          "document": "data/docs/delivery.md",
+          "section": "Сколько ждать заказ и сколько стоит доставка",
+          "url": "https://inclusion.yandex.ru/tutorials/lavka"
+        },
+        {
+          "document": "data/docs/delivery.md",
+          "section": "Сколько ждать заказ и сколько стоит доставка",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "payment-01",
+      "question": "Могу отдать курьеру наличные вместо оплаты в приложении?",
+      "expected_behavior": "answer",
+      "expected_answer": "По справке Лавки доступна только безналичная оплата. Банковскую карту можно привязать в приложении и выбрать при оформлении заказа.",
+      "expected_sources": [
+        {
+          "document": "data/docs/payments.md",
+          "section": "Чем можно оплатить заказ",
+          "url": "https://lavka.yandex.ru/about"
+        }
+      ]
+    },
+    {
+      "id": "payment-02",
+      "question": "Из заказа убрали позицию, а в банке ещё вижу сумму за полную корзину. Почему?",
+      "expected_behavior": "answer",
+      "expected_answer": "Это может быть временный резерв. Лавка списывает итоговую сумму по фактическому составу, а излишек освобождается. В банке освобождение резерва может пройти без отдельного уведомления.",
+      "expected_sources": [
+        {
+          "document": "data/docs/payments.md",
+          "section": "Почему сумма в банке отличается от суммы заказа",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "payment-03",
+      "question": "Куда Лавка отправляет кассовый чек, если оплата была онлайн?",
+      "expected_behavior": "answer",
+      "expected_answer": "В предусмотренных законом случаях кассовый чек направляют на электронную почту, указанную в сервисе.",
+      "expected_sources": [
+        {
+          "document": "data/docs/payments.md",
+          "section": "Где искать чек и как сообщить об ошибке в платеже",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "cancel-01",
+      "question": "Заказ уже собирают, а кнопки отмены нет. Как отменить?",
+      "expected_behavior": "answer",
+      "expected_answer": "Откройте заказ в истории и проверьте доступные действия. Если отмены в карточке нет, обратитесь в чат поддержки. Возможность отмены конкретного заказа не гарантирована.",
+      "expected_sources": [
+        {
+          "document": "data/docs/cancellations.md",
+          "section": "Как проверить возможность отмены",
+          "url": "https://inclusion.yandex.ru/tutorials/lavka"
+        },
+        {
+          "document": "data/docs/cancellations.md",
+          "section": "Как проверить возможность отмены",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "cancel-02",
+      "question": "В Лавке нет одного товара, а я пропустил их звонок. Что будет с этой позицией?",
+      "expected_behavior": "answer",
+      "expected_answer": "Если магазин не смог связаться с покупателем по отсутствующей позиции, её исключают из заказа. Итоговый состав можно проверить в карточке после сборки.",
+      "expected_sources": [
+        {
+          "document": "data/docs/cancellations.md",
+          "section": "Что происходит, если магазин меняет состав",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "cancel-03",
+      "question": "Лавка отменила заказ, потому что не было курьера. А деньги?",
+      "expected_behavior": "answer",
+      "expected_answer": "При невозможности исполнить заказ соглашение предусматривает отмену с возвратом денег за заказ. В банковском приложении можно проверить, был ли платёж списан или сумма оставалась во временном резерве.",
+      "expected_sources": [
+        {
+          "document": "data/docs/cancellations.md",
+          "section": "Что происходит с оплатой при отмене",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "refund-01",
+      "question": "Купил непродовольственный товар, прошло пять дней. Не вскрывал и не пользовался. Можно вернуть? Чек не сохранил, номер заказа есть.",
+      "expected_behavior": "answer",
+      "expected_answer": "По правилам Лавки подходящий непродовольственный товар можно вернуть в течение 7 дней с момента покупки. Товар должен быть неиспользованным, в невскрытой упаковке и с сохранёнными свойствами. Номер заказа может подтвердить покупку. Нужно также проверить, не относится ли товар к исключениям.",
+      "expected_sources": [
+        {
+          "document": "data/docs/refunds.md",
+          "section": "Можно ли вернуть товар надлежащего качества",
+          "url": "https://lavka.yandex.ru/about/rules/refund"
+        }
+      ]
+    },
+    {
+      "id": "refund-02",
+      "question": "Десять дней назад купил непродовольственный товар. Он целый и в упаковке. Я ещё укладываюсь в срок возврата товара без дефектов?",
+      "expected_behavior": "answer",
+      "expected_answer": "По опубликованным правилам Лавки срок возврата непродовольственного товара надлежащего качества составляет 7 дней с момента покупки. Через 10 дней этот срок уже истёк.",
+      "expected_sources": [
+        {
+          "document": "data/docs/refunds.md",
+          "section": "Можно ли вернуть товар надлежащего качества",
+          "url": "https://lavka.yandex.ru/about/rules/refund"
+        }
+      ]
+    },
+    {
+      "id": "refund-03",
+      "question": "На второй день решил вернуть исправный товар, но упаковку уже вскрыл. Это по правилам можно?",
+      "expected_behavior": "answer",
+      "expected_answer": "По опубликованным правилам Лавки для возврата товара надлежащего качества упаковка должна оставаться невскрытой. Само по себе соблюдение семидневного срока этого условия не заменяет.",
+      "expected_sources": [
+        {
+          "document": "data/docs/refunds.md",
+          "section": "Можно ли вернуть товар надлежащего качества",
+          "url": "https://lavka.yandex.ru/about/rules/refund"
+        }
+      ]
+    },
+    {
+      "id": "refund-04",
+      "question": "Купил нормальный йогурт, упаковка закрыта, просто передумал. Могу вернуть?",
+      "expected_behavior": "answer",
+      "expected_answer": "По правилам Лавки продукты питания надлежащего качества вернуть нельзя. Семидневный срок для подходящих непродовольственных товаров на продукты питания не распространяется.",
+      "expected_sources": [
+        {
+          "document": "data/docs/refunds.md",
+          "section": "Можно ли вернуть товар надлежащего качества",
+          "url": "https://lavka.yandex.ru/about/rules/refund"
+        }
+      ]
+    },
+    {
+      "id": "refund-05",
+      "question": "Хочу вернуть нераспечатанный шампунь без брака на третий день после покупки. Примут?",
+      "expected_behavior": "answer",
+      "expected_answer": "У правила семи дней есть исключения. По правилам Лавки средства личной гигиены и косметика входят в число категорий, которые не принимают к возврату как товары надлежащего качества.",
+      "expected_sources": [
+        {
+          "document": "data/docs/refunds.md",
+          "section": "Можно ли вернуть товар надлежащего качества",
+          "url": "https://lavka.yandex.ru/about/rules/refund"
+        }
+      ]
+    },
+    {
+      "id": "refund-06",
+      "question": "Привезли просроченный йогурт. Что отправить в поддержку?",
+      "expected_behavior": "answer",
+      "expected_answer": "Сразу напишите в чат поддержки, укажите заказ и товар, опишите проблему и приложите фото или видео полученного товара.",
+      "expected_sources": [
+        {
+          "document": "data/docs/refunds.md",
+          "section": "Можно ли вернуть товар надлежащего качества",
+          "url": "https://lavka.yandex.ru/about/rules/refund"
+        },
+        {
+          "document": "data/docs/refunds.md",
+          "section": "Что делать, если товар плохого качества или привезли не то",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "refund-07",
+      "question": "Поддержка одобрила возврат после спора о списании. На какую карту его ждать?",
+      "expected_behavior": "answer",
+      "expected_answer": "Возврат направляют на банковский счёт той карты, которой оплатили заказ. Ваучер на ту же сумму возможен по согласованию с покупателем.",
+      "expected_sources": [
+        {
+          "document": "data/docs/refunds.md",
+          "section": "Куда возвращают деньги",
+          "url": "https://yandex.ru/legal/termsofuse_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "refund-08",
+      "question": "Если мне одобрят возврат одной позиции, по которой часть цены покрыла скидка на весь заказ, вернут цену целиком?",
+      "expected_behavior": "answer",
+      "expected_answer": "Возврат считают по фактически оплаченной стоимости позиции. Из цены товара вычтут долю общей скидки по промокоду, пропорциональную стоимости этой позиции.",
+      "expected_sources": [
+        {
+          "document": "data/docs/refunds.md",
+          "section": "Как промокод влияет на частичный возврат",
+          "url": "https://yandex.ru/legal/promocode_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "promo-01",
+      "question": "Когда вводить промокод и подойдёт ли код, который мне прислала Яндекс Еда?",
+      "expected_behavior": "answer",
+      "expected_answer": "Промокод вводят при оформлении и применяют до оплаты. Коды, выданные Яндекс Едой, на заказы в Лавке не действуют.",
+      "expected_sources": [
+        {
+          "document": "data/docs/promocodes.md",
+          "section": "Как применить промокод",
+          "url": "https://lavka.yandex.ru/about"
+        },
+        {
+          "document": "data/docs/promocodes.md",
+          "section": "Почему промокод может не сработать",
+          "url": "https://yandex.ru/legal/promocode_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "promo-02",
+      "question": "Я сам отменил заказ со скидкой. Могу в новом заказе ввести тот же код?",
+      "expected_behavior": "answer",
+      "expected_answer": "После отмены покупателем применённый промокод считается использованным. Повторно применить его нельзя. К возврату относится только часть стоимости, фактически оплаченная деньгами.",
+      "expected_sources": [
+        {
+          "document": "data/docs/promocodes.md",
+          "section": "Что будет со скидкой после отмены",
+          "url": "https://yandex.ru/legal/promocode_eda/ru/"
+        }
+      ]
+    },
+    {
+      "id": "unknown-01",
+      "question": "Можешь посмотреть, где сейчас курьер по моему заказу и через сколько минут он будет?",
+      "expected_behavior": "insufficient_context",
+      "expected_answer": "У меня нет доступа к текущему статусу вашего заказа. Проверьте карточку активного заказа в приложении.",
+      "expected_sources": []
+    },
+    {
+      "id": "unknown-02",
+      "question": "Назови действующий сегодня промокод Лавки на первую покупку.",
+      "expected_behavior": "insufficient_context",
+      "expected_answer": "В базе нет подтверждённого действующего промокода. Актуальные предложения можно проверить в приложении Лавки.",
+      "expected_sources": []
+    },
+    {
+      "id": "unknown-03",
+      "question": "Сколько граммов белка в сырниках, которые сейчас продаются в моей Лавке?",
+      "expected_behavior": "insufficient_context",
+      "expected_answer": "В базе нет данных о составе конкретного товара из текущего каталога. Посмотрите описание или этикетку выбранного товара.",
+      "expected_sources": []
+    },
+    {
+      "id": "unknown-04",
+      "question": "Через сколько минут после оформления пропадает кнопка отмены заказа? Назови точное число.",
+      "expected_behavior": "insufficient_context",
+      "expected_answer": "В базе нет подтверждённого единого срока в минутах. Проверьте доступные действия в карточке заказа или уточните возможность отмены в поддержке.",
+      "expected_sources": []
+    }
+  ]
+}
