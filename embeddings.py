@@ -47,7 +47,6 @@ def main() -> None:
 
     result = list(zip(passages, similarity_scores))
     print(result)
-    result = [('passage: Возврат товаров ненадлежащего качества', np.float32(0.8526459)), ('passage: Способы оплаты заказа', np.float32(0.83775675)), ('passage: Правила применения промокодов', np.float32(0.838019)), ('passage: Отмена заказа покупателем', np.float32(0.8466016))]
     sorted_results = sorted(
         result,
         key=lambda item: item[1],
