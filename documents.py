@@ -21,10 +21,10 @@ def load_documents() -> dict[str, str]:
 
 
 def split_text(text:str, chunk_size: int = 500, overlap: int = 100) -> list[str]:
-    chunks:list[str] = []
+    chunks: list[str] = []
 
     if chunk_size <= 0 or overlap < 0 or overlap >= chunk_size:
-        raise ValueError(f"Invalid chunk size: {chunk_size}")
+        raise ValueError("Invalid chunk parameters")
 
     for i in  range (0, len(text), chunk_size - overlap):
         chunks.append(text[i:i + chunk_size])
@@ -32,6 +32,21 @@ def split_text(text:str, chunk_size: int = 500, overlap: int = 100) -> list[str]
         if i + chunk_size >= len(text):
             break
     return chunks
+
+def chunk_documents(documents: dict[str, str]) -> list[dict]:
+    document_chunks: list[dict] = []
+
+    for source, text in documents.items():
+        chunks = split_text(text)
+
+        for index, chunk in enumerate(chunks):
+            dictionary = {"source": source, "chunk_id" : index,  "text": chunk}
+            chunks.append(dictionary)
+
+    return chunks
+
+    for index, value in enumerate(collection):
+        # используем и index, и value
 
 if __name__ == "__main__":
     main()
