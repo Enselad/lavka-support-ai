@@ -9,6 +9,9 @@ def main():
         print(f"{source}: {len(text)} characters")
 
     print(f"Total documents: {len(documents)}")
+    chunks = chunk_documents(documents)
+    print(f"Total chunks: {len(chunks)}")
+    print(chunks)
 
 
 def load_documents() -> dict[str, str]:
@@ -40,13 +43,15 @@ def chunk_documents(documents: dict[str, str]) -> list[dict]:
         chunks = split_text(text)
 
         for index, chunk in enumerate(chunks):
-            dictionary = {"source": source, "chunk_id" : index,  "text": chunk}
-            chunks.append(dictionary)
+            dictionary = {
+                "source": source,
+                "chunk_id": index,
+                "text": chunk,
+            }
 
-    return chunks
+            document_chunks.append(dictionary)
 
-    for index, value in enumerate(collection):
-        # используем и index, и value
+    return document_chunks
 
 if __name__ == "__main__":
     main()
