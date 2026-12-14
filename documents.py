@@ -11,3 +11,5 @@ def load_documents() -> dict[str, str]:
         if path.is_file() and not path.is_symlink():
             documents[path.name] = path.read_text(encoding="utf-8")
     return documents
+
+load_documents()
